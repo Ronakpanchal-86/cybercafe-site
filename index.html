@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberCafe</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extra CSS for service details */
+    .service-detail {
+      display: none;
+      margin-top: 20px;
+      text-align: left;
+      width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      background: #fafafa;
+    }
+
+    .service-detail ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    .service-detail li {
+      padding: 8px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .service-detail li:last-child {
+      border-bottom: none;
+    }
+
+    .card {
+      cursor: pointer;
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .card:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>DakshCyberCafe</h1>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <h2>Welcome to <span class="highlight">DakshCyberCafe</span></h2>
+    <p>Fast Internet | Printing | Scanning | Online Services</p>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="service-box">
+      <div class="card" onclick="toggleService('passport-services')">Passport Services</div>
+      <div class="card" onclick="toggleService('printing-services')">Printing & Scanning</div>
+      <div class="card" onclick="toggleService('form-services')">Online Form Filling</div>
+      <div class="card" onclick="toggleService('booking-services')">Online Ticket Booking</div>
+      <div class="card" onclick="toggleService('other-services')">Other</div>
+    </div>
+
+    <!-- Service Details -->
+    <div id="passport-services" class="service-detail">
+      <h3>Passport Services</h3><br>
+      <ul>
+        <li>Fresh</li>
+        <li>Reissue</li>
+        <li>Lost</li>
+        <li>Correction</li>
+      </ul>
+    </div>
+
+    <div id="printing-services" class="service-detail">
+      <h3>Printing & Scanning Services</h3><br>
+      <ul>
+        <li>Color Copy</li>
+        <li>B&W Printing</li>
+        <li>PVC Card Printing</li>
+        <li>Lamination</li>
+        <li>Document Scanning (A4 size)</li>
+      </ul>
+    </div>
+
+    <div id="form-services" class="service-detail">
+      <h3>Online Form Filling</h3><br>
+      <ul>
+        <li>Government Exam Forms</li>
+        <li>College Admission Forms</li>
+        <li>Scholarship Forms</li>
+      </ul>
+    </div>
+
+    <div id="booking-services" class="service-detail">
+      <h3>Booking Services</h3><br>
+      <ul>
+        <li>Flight Ticket</li>
+        <li>Train Ticket</li>
+        <li>Bus Ticket (Private/GSRTC)</li>
+      </ul>
+    </div>
+
+    <div id="other-services" class="service-detail">
+      <h3>Other Services</h3><br>
+      <ul>
+        <li>E-Shram card</li>
+        <li>Pan Card Services</li>
+        <li>Bill Payments</li>
+        <li>Lamination</li>
+        <li>G.E.B.Namechange</li>
+        <li>Jeevan Praman</li>
+        <li>P.M.Kissan</li>
+        <li>Ujjwala Yojna</li>
+        <li>Jawahar Navoday</li>
+        <li>Food Licence(FSSAI)</li>
+        <li>AEPS MoneyTransfer</li>
+        <li>Bio-data</li>
+        <li>Kunwarbai mameru</li>
+        <li>MSME(Udhyam)</li>
+        <li>Passport size photo</li>
+        <li>Foreign Study Loan</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <ul>
+      <li>Internet Browsing - ₹20/hour</li>
+      <li>Printing - ₹5/page</li>
+      <li>Scanning - ₹10/document</li>
+      <li>Gaming - ₹30/hour</li>
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact"><br>
+    <h2>Contact Us</h2><br>
+    <p>Email: internetworlddaksh@gmail.com</p>
+    <p>Phone: +91 9737839262 </p>
+    <address>
+      <p>Address: 01 Shankar Bhuvan N K Chok , <br>
+        Barot Vas Near Mamlatdar Office ,<br>
+        Kalol Gandhinagar-382721(N.G.)</p>
+    </address>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 DakshCyberCafe | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    
+  function toggleService(serviceId) {
+    const serviceBox = document.getElementById(serviceId);
+
+    // Agar already open hai to hide kar do
+    if (serviceBox.style.display === "block") {
+      serviceBox.style.display = "none";
+      return;
+    }
+
+    // Sabhi boxes ko hide karo
+    const allServices = document.querySelectorAll(".service-detail");
+    allServices.forEach(s => s.style.display = "none");
+
+    // Selected box show karo
+    serviceBox.style.display = "block";
+  }
+</script>  
+</body>
+</html>
